@@ -1,0 +1,144 @@
+.admin-shell {
+  --shell-text: var(--kline-admin-ink, #191715);
+  --shell-secondary: var(--kline-admin-muted, #5f5c59);
+  --shell-border: var(--kline-admin-line, #e5e4e2);
+  --shell-accent: var(--kline-admin-primary, #ba1711);
+  --shell-underline: var(--kline-admin-accent, #e51b13);
+  --shell-selection: #fff1ef;
+  --shell-gutter: clamp(22px, 3.3vw, 64px);
+  --app-layout-bg-color: var(--kline-admin-surface, #fff);
+  --app-header-bg-color: #fff;
+  --app-header-height: 74px;
+  --app-header-padding: 0 var(--shell-gutter) 7px;
+  --app-main-height: calc(100vh - var(--app-header-height) - var(--app-view-padding) * 2 - 40px);
+  --sidebar-width: 224px;
+  height: 100%;
+  background: var(--app-layout-bg-color);
+  color: var(--shell-text);
+
+  &.custom-theme {
+    // Keep the selected hue, but darken bright colors on the white navigation surface.
+    --shell-accent: var(--el-color-primary);
+    @supports (color: color-mix(in srgb, black, white)) {
+      --shell-accent: color-mix(in srgb, var(--el-color-primary) 60%, #0f172a);
+    }
+    --shell-underline: var(--el-color-primary);
+    --shell-selection: var(--el-color-primary-light-9);
+  }
+
+  &.sidebar-collapsed {
+    --sidebar-width: 68px;
+  }
+
+  .app-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    border-bottom: 0;
+    box-shadow: inset 0 -2px 0 #cdced0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .app-main {
+    position: relative;
+    height: 100%;
+    padding: var(--app-header-height) 0 0 !important;
+    box-sizing: border-box;
+    overflow: auto;
+
+    &.isExpire {
+      padding-top: calc(var(--app-header-height) + 40px) !important;
+    }
+  }
+
+  .sidebar-toggle {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--shell-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--kline-surface-2, #f1f5f9);
+      color: var(--shell-text);
+    }
+  }
+
+  // Only style this navigation column, never split panes inside a routed view.
+  .shell-columns {
+    min-width: 0;
+    > :deep(.layout-container__left) {
+      flex: 0 0 var(--sidebar-width);
+      width: var(--sidebar-width) !important;
+      min-width: 0;
+      border-color: var(--shell-border);
+      &::after {
+        content: none;
+      }
+      > .layout-container__left_content {
+        height: 100%;
+      }
+    }
+    > :deep(.layout-container__right) {
+      min-width: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+  }
+
+  :deep(.admin-navigation-drawer) {
+    .el-drawer__header {
+      margin-bottom: 0;
+      padding: 12px 16px 12px 20px;
+      color: var(--shell-text);
+      border-bottom: 1px solid var(--shell-border);
+    }
+    .el-drawer__close-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      &:hover {
+        background: var(--kline-surface-2);
+      }
+    }
+    .el-drawer__body {
+      padding: 0;
+    }
+  }
+
+  .app-header :deep(:focus-visible),
+  :deep(.sidebar :focus-visible),
+  :deep(.admin-navigation-drawer .el-drawer__close-btn:focus-visible) {
+    outline: 2px solid var(--shell-accent) !important;
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 960px) {
+    --shell-gutter: 16px;
+    --app-header-height: 60px;
+    --app-header-padding: 0 var(--shell-gutter);
+    &.workspace-header {
+      --app-header-height: 108px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    --sidebar-width: 0px;
+    --shell-gutter: 12px;
+    .sidebar-toggle {
+      width: 40px;
+      height: 40px;
+    }
+    &.sidebar-collapsed {
+      --sidebar-width: 0px;
+    }
+  }
+}

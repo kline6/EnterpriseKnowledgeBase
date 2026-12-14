@@ -1,0 +1,9 @@
+Section title (optional), Section content (required，question answer), Question (optional，one per line in the cell)
+Kline overview,"Kline is a knowledge base assistant that uses language models to answer questions about your documents.
+Out-of-the-box: supports direct uploading of documents, automatic crawling of online documents, automatic text splitting and vectorization, and a good intelligent Q&A interactive experience;
+Seamless embedding: supports rapid embedding into third-party business systems with zero coding;
+Multi-model support: Supports docking with mainstream large models, including Ollama local private large models (such as Llama 2, Llama 3, qwen), Tongyi Qianwen, OpenAI, Azure OpenAI, Kimi, Zhipu AI, iFlytek Spark and Baidu Qianfan Large models etc.","What is Kline?
+Kline overview
+Large language model supported by Kline
+Advantages of Kline
+"

@@ -1,0 +1,107 @@
+{
+  "retrieval_aliases_v1": [
+    {
+      "entity": [
+        "Voyager 2",
+        "旅行者二号",
+        "旅行者 2 号",
+        "旅行者2号",
+        "Voyager-2"
+      ],
+      "topic": [
+        "interstellar space",
+        "星际空间"
+      ]
+    },
+    {
+      "entity": [
+        "Curiosity",
+        "好奇号"
+      ],
+      "topic": [
+        "launched",
+        "发射"
+      ]
+    },
+    {
+      "entity": [
+        "Angkor",
+        "吴哥窟"
+      ],
+      "topic": [
+        "World Heritage",
+        "世界遗产"
+      ]
+    },
+    {
+      "entity": [
+        "Borobudur Temple Compounds",
+        "婆罗浮屠寺庙群"
+      ],
+      "topic": [
+        "World Heritage",
+        "世界遗产"
+      ]
+    },
+    {
+      "entity": [
+        "H.265",
+        "HEVC",
+        "高效视频编码"
+      ],
+      "topic": [
+        "approval",
+        "批准",
+        "获批"
+      ]
+    },
+    {
+      "entity": [
+        "H.266",
+        "VVC",
+        "多功能视频编码",
+        "通用视频编码"
+      ],
+      "topic": [
+        "approval",
+        "批准",
+        "获批"
+      ]
+    },
+    {
+      "entity": [
+        "Curiosity",
+        "好奇号"
+      ],
+      "topic": [
+        "着陆",
+        "降落"
+      ]
+    },
+    {
+      "entity": [
+        "MER-A",
+        "MER A",
+        "勇气号",
+        "Spirit"
+      ],
+      "topic": [
+        "着陆",
+        "降落"
+      ]
+    },
+    {
+      "entity": [
+        "MER-B",
+        "MER B",
+        "机会号",
+        "Opportunity"
+      ],
+      "topic": [
+        "着陆",
+        "降落"
+      ]
+    }
+  ],
+  "retrieval_compound_v1": true
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "query": "MER-A 火星探测车降落在哪个陨石坑？请给出英文名称。",
+    "file": "mars-twins.md",
+    "expected": [
+      "Gusev Crater"
+    ],
+    "kind": "exact"
+  },
+  {
+    "query": "勇气号在火星累计行驶多少公里？取两位小数。",
+    "file": "mars-twins.md",
+    "expected": [
+      "7.73"
+    ],
+    "kind": "cjk"
+  },
+  {
+    "query": "MER B 对应的探测车在哪片平原着陆？请给英文地名。",
+    "file": "mars-twins.md",
+    "expected": [
+      "Meridiani Planum"
+    ],
+    "kind": "variant"
+  },
+  {
+    "query": "机会号与地球最后一次通信的日期是什么？",
+    "file": "mars-twins.md",
+    "expected": [
+      "2018-06-10"
+    ],
+    "kind": "cjk"
+  },
+  {
+    "query": "What was the launch date of the Mars Science Laboratory rover?",
+    "file": "mars-labs.md",
+    "expected": [
+      "2011-11-26"
+    ],
+    "kind": "exact"
+  },
+  {
+    "query": "好奇号火星车着陆的陨石坑英文名是什么？",
+    "file": "mars-labs.md",
+    "expected": [
+      "Gale Crater"
+    ],
+    "kind": "cjk"
+  },
+  {
+    "query": "Mars-2020 毅力号在哪一天着陆火星？",
+    "file": "mars-labs.md",
+    "expected": [
+      "2021-02-18"
+    ],
+    "kind": "variant"
+  },
+  {
+    "query": "毅力号所降落的 Jezero Crater 宽约多少公里？",
+    "file": "mars-labs.md",
+    "expected": [
+      "45 公里"
+    ],
+    "kind": "exact"
+  },
+  {
+    "query": "旅行者 2 号是在哪一天飞掠天王星的？",
+    "file": "",
+    "expected": [],
+    "kind": "negative"
+  },
+  {
+    "query": "国际单位制中 yotta 的符号和十进制倍率是什么？",
+    "file": "",
+    "expected": [],
+    "kind": "negative"
+  }
+]

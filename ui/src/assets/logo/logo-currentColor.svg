@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <title>Kline</title>
+  <rect x="4" y="4" width="28" height="28" rx="8" fill="currentColor"/>
+  <g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+    <path d="M11 11V24"/>
+    <path d="M18.5 9V27"/>
+    <path d="M26 12V23"/>
+  </g>
+  <g fill="#FFFFFF">
+    <rect x="8.5" y="15" width="5" height="8" rx="1.5"/>
+    <rect x="16" y="11" width="5" height="13" rx="1.5"/>
+    <rect x="23.5" y="14" width="5" height="6" rx="1.5" opacity="0.85"/>
+  </g>
+</svg>

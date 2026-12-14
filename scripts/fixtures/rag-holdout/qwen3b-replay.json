@@ -1,0 +1,171 @@
+{
+  "format": "verified-public-prompt-replay-1",
+  "source_manifest_sha256": "9d80118a1fde2e1562514f2841c7bf01dce539dc50944d361af3ce5901eeee68",
+  "generation": "Separate CPU local runtime; not a Kline end-to-end run",
+  "model": "Qwen2.5-3B-Instruct GGUF Q4_K_M",
+  "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "runtime": "llama.cpp b11900",
+  "settings": {
+    "temperature": 0,
+    "seed": 2312,
+    "max_tokens": 220
+  },
+  "scores": {
+    "original": {
+      "facts": 4,
+      "strict_attributed_citations": 0,
+      "total": 5
+    },
+    "tuned": {
+      "facts": 5,
+      "strict_attributed_citations": 5,
+      "total": 5
+    }
+  },
+  "answers": {
+    "original": [
+      {
+        "label": "corrected",
+        "message_digest": "b67483a61137222a7e0173f5deb4558dfad8bdc0715199b55a9086b2fe5e8a31",
+        "finish": "stop",
+        "answer": "资料不足。",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 298,
+          "total_tokens": 302,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "label": "two-sites",
+        "message_digest": "85caa8c0f008a0a02d4e2d5bb00bb6e0a834f717d83dd8ba1f607770fd3e6a44",
+        "finish": "stop",
+        "answer": "912\n547",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 271,
+          "total_tokens": 279,
+          "prompt_tokens_details": {
+            "cached_tokens": 114
+          }
+        }
+      },
+      {
+        "label": "both-fields",
+        "message_digest": "412da24d040c8001b8b56ab911a96f7014b8788e6e16b3f5c715ce0ac7556cdd",
+        "finish": "stop",
+        "answer": "1998\n881",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 202,
+          "total_tokens": 211,
+          "prompt_tokens_details": {
+            "cached_tokens": 119
+          }
+        }
+      },
+      {
+        "label": "two-conditions",
+        "message_digest": "14b300a7021d219f56a568cdf89ce5a1f87848a598707d22e39a558e262c906b",
+        "finish": "stop",
+        "answer": "1992\n778",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 291,
+          "total_tokens": 300,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        }
+      },
+      {
+        "label": "reversed",
+        "message_digest": "48673466e9af3a785e6fe2ab7715b07fb9b859ec54f6abb6426b9bd5df1b4173",
+        "finish": "stop",
+        "answer": "811\n437",
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 269,
+          "total_tokens": 277,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        }
+      }
+    ],
+    "tuned": [
+      {
+        "label": "corrected",
+        "message_digest": "2a759dfe2f62a6bf8f8bbc39a2ae2b734d8aa64aaa21f397dffbb5aaedc25ba7",
+        "finish": "stop",
+        "answer": "泰山｜注册年份｜1987｜https://whc.unesco.org/zh/list/437\n\n丽江古城｜注册年份｜1997｜https://whc.unesco.org/zh/list/811/",
+        "usage": {
+          "completion_tokens": 54,
+          "prompt_tokens": 360,
+          "total_tokens": 414,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "label": "two-sites",
+        "message_digest": "7840f289d5c76871d80368f38d846112cf19390248d632f4fcdb504c8cc7db12",
+        "finish": "stop",
+        "answer": "大足石刻｜条目编号｜912｜https://whc.unesco.org/zh/list/912\n黄山｜条目编号｜547｜https://whc.unesco.org/zh/list/547",
+        "usage": {
+          "completion_tokens": 53,
+          "prompt_tokens": 333,
+          "total_tokens": 386,
+          "prompt_tokens_details": {
+            "cached_tokens": 114
+          }
+        }
+      },
+      {
+        "label": "both-fields",
+        "message_digest": "f50baa8c1ce4ca1289327b44571e6f7cec0609c554666ac3bbad0def7ecadc4c",
+        "finish": "stop",
+        "answer": "天坛｜注册年份｜1998｜https://whc.unesco.org/zh/list/881\n\n天坛｜条目编号｜881｜https://whc.unesco.org/zh/list/881",
+        "usage": {
+          "completion_tokens": 53,
+          "prompt_tokens": 264,
+          "total_tokens": 317,
+          "prompt_tokens_details": {
+            "cached_tokens": 119
+          }
+        }
+      },
+      {
+        "label": "two-conditions",
+        "message_digest": "0a02a2ad7c075baf0d081277b8ad9926834c7725ed8ee3cad9c238b4865308b8",
+        "finish": "stop",
+        "answer": "黄龙风景名胜区｜注册年份｜1992｜https://whc.unesco.org/zh/list/638/\n\n庐山国家公园｜条目编号｜778｜https://whc.unesco.org/zh/list/778/",
+        "usage": {
+          "completion_tokens": 60,
+          "prompt_tokens": 353,
+          "total_tokens": 413,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        }
+      },
+      {
+        "label": "reversed",
+        "message_digest": "a034e24cf05cd98897a5b55b2d2d2639dde7b352ddc6e1c01e590e8858693df4",
+        "finish": "stop",
+        "answer": "丽江古城｜条目编号｜811｜https://whc.unesco.org/zh/list/811/\n\n泰山｜条目编号｜437｜https://whc.unesco.org/zh/list/437/",
+        "usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 331,
+          "total_tokens": 383,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        }
+      }
+    ]
+  }
+}

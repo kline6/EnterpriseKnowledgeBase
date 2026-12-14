@@ -1,0 +1,54 @@
+Kline — product notice
+
+Copyright © 2026 MoneyTrack.
+
+Kline is the product name of this distribution. The work is released under
+the GNU General Public License version 3; the complete license text is in LICENSE.
+
+Modification record (2026-12-12)
+This working copy carries the Kline branding, administration views and
+services, deployment configuration and audio handling shipped as Kline.
+
+The GPLv3-covered work may be redistributed and modified under the terms of
+that license. It is supplied without warranty except as required by law or
+agreed to in writing. This notice does not grant any separate commercial
+component or trademark rights. It is not a third-party license inventory
+or an offer for Corresponding Source.
+
+SILK runtime notices (when included)
+-----------------------------------
+pilk-nogil 0.4.3 — SILK codec runtime, distributed under the GNU General
+Public License version 3 (see LICENSE and the package license).
+The distribution must include matching source or another compliant GPLv3
+source-delivery mechanism. A link here alone is not such a mechanism.
+
+typing_extensions 4.16.0, Python Software Foundation License 2.0.
+Retain the package's complete license and attribution (the LICENSE file
+under typing_extensions-4.16.0.dist-info/licenses in the Python environment).
+
+The SILK SDK 1.0.9.6 embedded in pilk-nogil carries this separate notice:
+
+Copyright (c) 2006-2012, Skype Limited. All rights reserved.
+Redistribution and use in source and binary forms, with or without
+modification, (subject to the limitations in the disclaimer below)
+are permitted provided that the following conditions are met:
+- Redistributions of source code must retain the above copyright notice,
+this list of conditions and the following disclaimer.
+- Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+- Neither the name of Skype Limited, nor the names of specific
+contributors, may be used to endorse or promote products derived from
+this software without specific prior written permission.
+NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE GRANTED
+BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+CONTRIBUTORS ''AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING,
+BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

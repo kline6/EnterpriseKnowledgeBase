@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./kline-browser-mark.svg" />
+    <link rel="stylesheet" href="./kline-compact.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <base target="_blank" />
+    <title>%VITE_APP_TITLE%</title>
+    <script>
+      ;((prefix) => {
+        window.Kline = {
+          prefix: '/admin',
+          chatPrefix: '/chat',
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

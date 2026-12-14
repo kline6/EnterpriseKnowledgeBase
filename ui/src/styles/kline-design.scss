@@ -1,0 +1,613 @@
+/**
+ * kline design system
+ * ------------------------------------------------------------------
+ * 设计参考：
+ * - Dify (github.com/langgenius/dify) — 导航壳层与内容面分离、中性色打底
+ * - LobeChat (ui.lobehub.com) — CSS 变量 token 化、8px 栅格圆角、品牌渐变点缀
+ * - Cherry Studio — neutral-first，语义化中性灰，界面后退到内容之后
+ * - Open WebUI — 布局开关与信息密度控制
+ *
+ * 目标：中性底色 + 品牌蓝紫渐变（#3b82f6 → #7c3aed）作唯一强调色，
+ *       大圆角、柔和多层阴影、毛玻璃导航、留白优先。
+ * 该文件在 index.scss 末尾引入，用于覆盖 element-plus.scss 的视觉表现。
+ */
+
+:root {
+  /* 品牌 */
+  --kline-brand: #3b82f6;
+  --kline-brand-2: #7c3aed;
+  --kline-brand-gradient: linear-gradient(135deg, #3b82f6 0%, #7c3aed 100%);
+  --kline-brand-gradient-soft: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.12) 0%,
+    rgba(124, 58, 237, 0.12) 100%
+  );
+  --kline-brand-soft: rgba(59, 130, 246, 0.1);
+  --kline-brand-ring: rgba(59, 130, 246, 0.18);
+
+  /* 表面 / 描边 / 文字（中性优先） */
+  --kline-surface-0: #ffffff;
+  --kline-surface-1: #f8fafc;
+  --kline-surface-2: #f1f4f8;
+  --kline-surface-3: #e9edf3;
+  --kline-border: #e8ebf0;
+  --kline-border-strong: #d7dde6;
+  --kline-text: #101828;
+  --kline-text-2: #475467;
+  --kline-text-3: #98a2b3;
+
+  /* 圆角 */
+  --kline-radius-xs: 6px;
+  --kline-radius-sm: 8px;
+  --kline-radius-md: 10px;
+  --kline-radius-lg: 14px;
+  --kline-radius-xl: 20px;
+  --kline-radius-pill: 999px;
+
+  /* 阴影 */
+  --kline-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --kline-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --kline-shadow-md: 0 12px 28px -12px rgba(16, 24, 40, 0.18), 0 2px 6px rgba(16, 24, 40, 0.04);
+  --kline-shadow-lg: 0 28px 56px -20px rgba(16, 24, 40, 0.24), 0 4px 12px rgba(16, 24, 40, 0.06);
+  --kline-shadow-glow: 0 8px 20px -8px rgba(59, 130, 246, 0.55);
+  --kline-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* element-plus 语义映射 */
+  --el-border-radius-small: var(--kline-radius-sm);
+  --el-border-radius-base: var(--kline-radius-md);
+  --el-border-radius-round: var(--kline-radius-pill);
+  --el-box-shadow-light: var(--kline-shadow-sm);
+  --el-box-shadow: var(--kline-shadow-md);
+  --el-box-shadow-dark: var(--kline-shadow-lg);
+}
+
+/* ============================ 应用外壳 ============================ */
+.app-layout {
+  background-color: var(--app-layout-bg-color);
+}
+
+.app-header {
+  background: var(--app-header-bg-color) !important;
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--kline-border);
+  box-shadow: 0 1px 0 rgba(16, 24, 40, 0.02);
+}
+
+/* 自定义主题色时，头部仍保持中性，只用品牌色轻微染色 */
+.app-header.custom-header {
+  background:
+    linear-gradient(90deg, var(--el-color-primary-light-9) 0%, rgba(255, 255, 255, 0.9) 46%),
+    rgba(255, 255, 255, 0.82) !important;
+}
+
+.app-top-bar-container {
+  border-bottom: 0 !important;
+}
+
+.layout-container__left {
+  background: var(--kline-surface-0);
+  border-right: 1px solid var(--kline-border);
+}
+
+.layout-container__left::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--kline-brand-gradient));
+  opacity: 0.06;
+}
+
+.layout-container .collapse {
+  border: 1px solid var(--kline-border) !important;
+  background: var(--kline-surface-0) !important;
+  box-shadow: var(--kline-shadow-sm) !important;
+  color: var(--kline-text-3) !important;
+  transition: color 0.2s var(--kline-ease);
+
+  &:hover {
+    color: var(--kline-brand) !important;
+  }
+}
+
+/* ============================ 侧边菜单 ============================ */
+.sidebar {
+  padding: 10px 12px;
+
+  .el-menu {
+    background: transparent;
+    border: none;
+  }
+
+  .el-menu-item,
+  .el-sub-menu__title {
+    height: 40px;
+    line-height: 40px;
+    margin: 2px 0;
+    border-radius: var(--kline-radius-md);
+    font-weight: 500;
+    color: var(--kline-text-2);
+    transition:
+      background 0.18s var(--kline-ease),
+      color 0.18s var(--kline-ease);
+
+    &:hover {
+      background: var(--kline-surface-2);
+      color: var(--kline-text);
+    }
+  }
+
+  .el-menu-item.is-active,
+  .el-sub-menu.is-active > .el-sub-menu__title {
+    position: relative;
+    background: var(--kline-brand-soft);
+    color: var(--kline-brand);
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 16px;
+      margin-top: -8px;
+      border-radius: var(--kline-radius-pill);
+      background: var(--kline-brand-gradient);
+    }
+  }
+
+  .el-menu-item .el-icon,
+  .el-sub-menu__title .el-icon {
+    color: inherit;
+  }
+}
+
+/* ============================ 按钮 ============================ */
+.el-button {
+  --el-button-font-weight: 500;
+  border-radius: var(--kline-radius-md);
+  transition:
+    background-color 0.18s var(--kline-ease),
+    border-color 0.18s var(--kline-ease),
+    box-shadow 0.18s var(--kline-ease),
+    transform 0.18s var(--kline-ease);
+}
+
+.el-button:not(.is-text):not(.is-link):not(.is-plain):not(.is-disabled):active {
+  transform: translateY(0.5px);
+}
+
+/* 主按钮：品牌渐变 + 光晕，仅用于强调性 CTA */
+.el-button--primary:not(.is-text):not(.is-link):not(.is-plain):not(.is-disabled) {
+  border-color: transparent;
+  background-image: var(--kline-brand-gradient);
+  background-color: var(--kline-brand);
+  box-shadow: var(--kline-shadow-glow);
+
+  &:hover,
+  &:focus {
+    border-color: transparent;
+    background-image: var(--kline-brand-gradient);
+    box-shadow: 0 10px 24px -8px rgba(59, 130, 246, 0.65);
+    filter: brightness(1.03);
+  }
+}
+
+.el-button--large {
+  border-radius: var(--kline-radius-md);
+  font-weight: 500;
+}
+
+.el-button.is-round {
+  border-radius: var(--kline-radius-pill);
+}
+
+.el-button.is-circle {
+  border-radius: 50%;
+}
+
+/* ============================ 表单控件 ============================ */
+.el-input__wrapper,
+.el-textarea__inner {
+  border-radius: var(--kline-radius-md);
+  box-shadow: 0 0 0 1px var(--kline-border-strong) inset;
+  transition: box-shadow 0.18s var(--kline-ease);
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px var(--kline-text-3) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow:
+    0 0 0 3px var(--kline-brand-ring),
+    0 0 0 1px var(--kline-brand) inset;
+}
+
+.el-input.is-disabled .el-input__wrapper {
+  background-color: var(--kline-surface-1);
+}
+
+.el-select__wrapper {
+  border-radius: var(--kline-radius-md);
+  box-shadow: 0 0 0 1px var(--kline-border-strong) inset;
+
+  &:hover {
+    box-shadow: 0 0 0 1px var(--kline-text-3) inset;
+  }
+
+  &.is-focused {
+    box-shadow:
+      0 0 0 3px var(--kline-brand-ring),
+      0 0 0 1px var(--kline-brand) inset;
+  }
+}
+
+.el-input-number,
+.el-date-editor {
+  --el-border-radius-base: var(--kline-radius-md);
+}
+
+.el-form-item__label {
+  color: var(--kline-text-2);
+  font-weight: 500;
+}
+
+/* 下拉 / 弹层 */
+.el-popper {
+  --el-popper-border-radius: 12px;
+  border: 1px solid var(--kline-border) !important;
+  box-shadow: var(--kline-shadow-md) !important;
+}
+
+.el-popper.is-light {
+  background: var(--kline-surface-0);
+}
+
+.el-select-dropdown__item,
+.el-dropdown-menu__item {
+  border-radius: var(--kline-radius-sm);
+  margin: 2px 6px;
+  padding: 7px 10px;
+
+  &.is-selected,
+  &.is-active {
+    color: var(--kline-brand);
+    background: var(--kline-brand-soft);
+  }
+}
+
+.el-dropdown-menu {
+  padding: 4px;
+}
+
+.el-dropdown-menu__item:not(.is-disabled):focus {
+  background-color: var(--kline-surface-2);
+  color: var(--kline-text);
+}
+
+/* ============================ 卡片 / 面板 ============================ */
+.el-card {
+  border: 1px solid var(--kline-border) !important;
+  transition:
+    box-shadow 0.24s var(--kline-ease),
+    border-color 0.24s var(--kline-ease),
+    transform 0.24s var(--kline-ease);
+
+  &:hover {
+    border-color: var(--kline-border-strong) !important;
+  }
+}
+
+.el-tabs__content {
+  color: var(--kline-text-2);
+}
+
+.el-divider {
+  border-color: var(--kline-border);
+}
+
+/* ============================ 表格 ============================ */
+.el-table {
+  --el-table-header-bg-color: var(--kline-surface-1);
+  --el-table-border-color: var(--kline-border);
+  --el-table-row-hover-bg-color: var(--kline-surface-1);
+  --el-table-text-color: var(--kline-text-2);
+
+  thead th.el-table__cell {
+    background: var(--kline-surface-1);
+    color: var(--kline-text-3);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .el-table__cell {
+    padding: 10px 0;
+  }
+
+  .el-table__inner-wrapper::before {
+    display: none;
+  }
+}
+
+.el-pagination {
+  --el-pagination-button-bg-color: transparent;
+  font-weight: 500;
+
+  .btn-prev,
+  .btn-next,
+  .el-pager li {
+    border-radius: var(--kline-radius-sm);
+    transition: background 0.18s var(--kline-ease);
+  }
+
+  .el-pager li.is-active {
+    background: var(--kline-brand-soft);
+    color: var(--kline-brand);
+  }
+}
+
+/* ============================ 标签 / 徽标 ============================ */
+.el-tag {
+  border: none;
+  border-radius: var(--kline-radius-xs);
+  font-weight: 500;
+}
+
+.el-tag--plain {
+  background: var(--kline-surface-2);
+  color: var(--kline-text-2);
+}
+
+.el-badge__content {
+  border: none;
+  border-radius: var(--kline-radius-pill);
+  box-shadow: 0 0 0 2px var(--kline-surface-0);
+}
+
+/* ============================ 弹窗 / 抽屉 ============================ */
+.el-dialog {
+  border-radius: var(--kline-radius-xl);
+  box-shadow: var(--kline-shadow-lg);
+  overflow: hidden;
+  padding: 0;
+
+  .el-dialog__header {
+    margin-right: 0;
+    padding: 22px 26px 14px;
+    border-bottom: 1px solid var(--kline-border);
+    font-weight: 600;
+  }
+
+  .el-dialog__body {
+    padding: 20px 26px;
+    color: var(--kline-text-2);
+  }
+
+  .el-dialog__footer {
+    padding: 14px 26px 20px;
+    border-top: 1px solid var(--kline-border);
+  }
+
+  .el-dialog__headerbtn {
+    top: 16px;
+    right: 16px;
+    border-radius: var(--kline-radius-sm);
+
+    &:hover {
+      background: var(--kline-surface-2);
+    }
+  }
+}
+
+.el-drawer {
+  border-radius: var(--kline-radius-xl) 0 0 var(--kline-radius-xl);
+  box-shadow: var(--kline-shadow-lg);
+
+  .el-drawer__header {
+    border-bottom: 1px solid var(--kline-border);
+    font-weight: 600;
+  }
+}
+
+.el-message-box {
+  border-radius: var(--kline-radius-lg);
+  border: 1px solid var(--kline-border);
+  box-shadow: var(--kline-shadow-lg);
+}
+
+.el-message {
+  border-radius: var(--kline-radius-md);
+  border: 1px solid var(--kline-border);
+  box-shadow: var(--kline-shadow-md);
+}
+
+.el-notification {
+  border-radius: var(--kline-radius-lg);
+  border: 1px solid var(--kline-border);
+  box-shadow: var(--kline-shadow-lg);
+}
+
+/* ============================ 其他控件 ============================ */
+.el-switch.is-checked .el-switch__core {
+  background: var(--kline-brand-gradient);
+  border-color: transparent;
+}
+
+.el-checkbox__inner,
+.el-radio__inner {
+  border-color: var(--kline-border-strong);
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: var(--kline-brand);
+  border-color: var(--kline-brand);
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label,
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--kline-text);
+}
+
+.el-progress-bar__outer {
+  background-color: var(--kline-surface-2);
+}
+
+.el-progress-bar__inner {
+  background: var(--kline-brand-gradient);
+}
+
+.el-empty__description {
+  color: var(--kline-text-3);
+}
+
+.el-scrollbar__thumb {
+  background-color: rgba(16, 24, 40, 0.18);
+  border-radius: var(--kline-radius-pill);
+
+  &:hover {
+    background-color: rgba(16, 24, 40, 0.3);
+  }
+}
+
+/* ============================ 登录 / 认证页 ============================ */
+.login-warp {
+  background: var(--kline-surface-1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 70%;
+    background:
+      radial-gradient(closest-side, rgba(59, 130, 246, 0.18), transparent 70%) 12% 22% / 46% 78% no-repeat,
+      radial-gradient(closest-side, rgba(124, 58, 237, 0.16), transparent 70%) 82% 8% / 52% 82% no-repeat;
+    filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .left-container {
+    padding: 16px;
+  }
+
+  .login-image {
+    position: relative;
+    border-radius: 24px;
+    box-shadow: var(--kline-shadow-lg);
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(155deg, rgba(59, 130, 246, 0.34) 0%, rgba(124, 58, 237, 0.42) 100%),
+        linear-gradient(0deg, rgba(16, 24, 40, 0.32) 0%, rgba(16, 24, 40, 0) 55%);
+    }
+  }
+
+  .right-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .lang {
+    .el-button {
+      border-radius: var(--kline-radius-pill);
+      border-color: var(--kline-border);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+    }
+  }
+}
+
+.login-form-container {
+  width: 440px !important;
+
+  .login-title .logo {
+    margin-bottom: 8px;
+  }
+
+  .login-card {
+    margin-top: 8px;
+    padding: 30px 28px !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(232, 235, 240, 0.9) !important;
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: saturate(180%) blur(18px);
+    box-shadow: var(--kline-shadow-lg) !important;
+  }
+
+  .el-input__wrapper {
+    padding: 4px 12px;
+  }
+}
+
+.login-gradient-divider {
+  color: var(--kline-text-3);
+
+  &::before,
+  &::after {
+    background: linear-gradient(90deg, transparent 0%, var(--kline-border) 100%);
+  }
+}
+
+/* ============================ 关于 / 定价入口 ============================ */
+.pricing-button {
+  background: var(--kline-brand-gradient) !important;
+  border: none !important;
+  border-radius: var(--kline-radius-pill) !important;
+  box-shadow: var(--kline-shadow-glow);
+  color: #ffffff !important;
+}
+
+.about-dialog {
+  border-radius: var(--kline-radius-xl) !important;
+
+  .el-dialog__header,
+  &.dialog-custom-header .el-dialog__header {
+    height: 132px !important;
+    border-radius: var(--kline-radius-xl) var(--kline-radius-xl) 0 0 !important;
+    border-bottom: 1px solid var(--kline-border);
+    background:
+      linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(124, 58, 237, 0.12) 100%),
+      var(--kline-surface-0) !important;
+  }
+
+  .about-ui {
+    line-height: 34px;
+
+    .label {
+      color: var(--kline-text-3);
+    }
+  }
+}
+
+/* ============================ 全局滚动条 ============================ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 24, 40, 0.16);
+  border: 3px solid transparent;
+  border-radius: var(--kline-radius-pill);
+  background-clip: content-box;
+
+  &:hover {
+    background: rgba(16, 24, 40, 0.28);
+    background-clip: content-box;
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

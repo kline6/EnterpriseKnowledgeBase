@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>Kline</title>
+  <path d="M10 7v35M24 4v34M38 8v35" fill="none" stroke="#e51b13" stroke-width="2"/>
+  <path d="M5 15h10v21H5zM19 10h10v19H19zM33 17h10v18H33z" fill="#e51b13"/>
+</svg>

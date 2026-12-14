@@ -1,0 +1,330 @@
+// Scoped to each directory page. Drawers and the application shell keep their own layout.
+.system-directory {
+  min-width: 0;
+  padding: 16px var(--app-view-padding);
+  color: var(--kline-text);
+  font-size: 14px;
+
+  :deep(.el-button:focus-visible) {
+    outline: 2px solid var(--el-color-primary) !important;
+    outline-offset: 2px;
+  }
+}
+
+.directory-heading,
+.directory-toolbar,
+.directory-context,
+.directory-actions,
+.directory-detail :deep(.directory-member-tools) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.directory-heading h2 {
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.directory-count {
+  padding: 0 8px;
+  border-radius: var(--kline-radius-sm);
+  background: var(--el-color-primary-light-9);
+  color: var(--el-color-primary-dark-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+}
+
+.directory-selected {
+  color: var(--kline-text-2);
+}
+
+.directory-toolbar {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--kline-border);
+  border-radius: var(--kline-radius-md);
+  background: var(--kline-surface-0);
+}
+
+.directory-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 340px;
+  min-width: 0;
+  max-width: 424px;
+}
+
+.directory-label {
+  flex: none;
+  color: var(--kline-text-2);
+}
+
+.directory-actions {
+  .el-button + .el-button {
+    margin-left: 0;
+  }
+}
+
+.directory-toolbar,
+.directory-detail {
+  :deep(.complex-search) {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    border-radius: var(--kline-radius-sm);
+    background: var(--el-bg-color);
+  }
+
+  :deep(.complex-search:focus-within) {
+    border-color: var(--el-color-primary);
+    box-shadow: 0 0 0 2px var(--el-color-primary-light-8);
+  }
+
+  :deep(.complex-search > .complex-search__left) {
+    flex: 0 1 120px;
+    min-width: 96px;
+  }
+
+  :deep(.complex-search > :last-child) {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  :deep(.el-button--primary:not(.is-text):not(.is-link):not(.is-plain):not(.is-disabled)) {
+    background: var(--shell-accent, #2563eb);
+    border-radius: var(--kline-radius-sm);
+    box-shadow: none;
+  }
+
+  :deep(.el-button--primary:not(.is-text):not(.is-disabled):hover) {
+    background: var(--el-color-primary-dark-2);
+    box-shadow: none;
+  }
+}
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: clamp(220px, 23%, 280px) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.directory-card {
+  --el-card-padding: 16px;
+  --el-card-border-radius: var(--kline-radius-md);
+  min-width: 0;
+
+  :deep(.app-table) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :deep(.el-table .default-tag) {
+    background: var(--shell-selection, #eff6ff);
+    color: var(--shell-accent, #1d4ed8);
+  }
+
+  :deep(.el-table thead th.el-table__cell) {
+    background: var(--kline-surface-1);
+    color: var(--kline-text-2);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  :deep(.el-table .el-table__cell) {
+    padding-block: 8px;
+  }
+
+  :deep(.el-table__empty-block) {
+    min-height: 132px;
+  }
+
+  :deep(.el-table__empty-text) {
+    color: var(--kline-text-2);
+  }
+
+  :deep(.app-table__pagination) {
+    overflow-x: auto;
+    justify-content: safe flex-end;
+    padding-block: 2px;
+  }
+}
+
+.directory-list {
+  --el-card-padding: 12px;
+
+  :deep(.el-scrollbar__wrap) {
+    max-height: max(220px, calc(var(--app-main-height) - 118px));
+  }
+
+  :deep(.common-list li) {
+    padding: 8px 12px;
+    margin-bottom: 2px;
+    border-radius: var(--kline-radius-sm);
+  }
+
+  :deep(.common-list li.active) {
+    box-shadow: inset 3px 0 var(--el-color-primary);
+    color: var(--el-color-primary-dark-2);
+    font-weight: 600;
+  }
+}
+
+.directory-group {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px 10px;
+  color: var(--kline-text-2);
+  font-size: 13px;
+  font-weight: 600;
+
+  &:not(:first-child) {
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--kline-border);
+  }
+}
+
+.directory-empty {
+  padding: 16px 8px;
+  color: var(--kline-text-2);
+  text-align: center;
+}
+
+.directory-choice {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--el-color-primary) !important;
+    outline-offset: 2px;
+  }
+
+  .ellipsis {
+    max-width: 100%;
+    vertical-align: middle;
+  }
+}
+
+// Keep the existing permission checks and mouse behavior; a focused row and a
+// touch-only device also need to reach the same menu without a hover gesture.
+.directory-row:focus-within .directory-row-menu,
+.directory-row-menu:has([aria-expanded='true']) {
+  display: block !important;
+}
+
+@media (hover: none) {
+  .directory-row-menu {
+    display: block !important;
+  }
+
+  .directory-row-menu .el-button,
+  .directory-choice {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .directory-list :deep(.common-list li) {
+    padding-block: 2px;
+  }
+}
+
+.directory-role,
+.directory-members {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.directory-type,
+.directory-members {
+  flex: none;
+  color: var(--kline-text-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.directory-context {
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--kline-border);
+
+  h4 {
+    overflow-wrap: anywhere;
+  }
+}
+
+.directory-detail :deep(.directory-member-tools .complex-search) {
+  max-width: 340px;
+  flex-basis: 290px;
+  margin-left: auto;
+}
+
+@media (max-width: 1040px) {
+  .directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .directory-list :deep(.el-scrollbar__wrap) {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 720px) {
+  .system-directory {
+    padding: 12px;
+  }
+
+  .directory-toolbar {
+    padding: 12px;
+  }
+
+  .directory-filter {
+    max-width: 100%;
+    flex-basis: 100%;
+    gap: 8px;
+  }
+
+  .directory-label {
+    display: none;
+  }
+
+  .directory-card {
+    --el-card-padding: 12px;
+  }
+
+  .directory-actions .el-button,
+  .directory-detail :deep(.directory-member-tools > .el-button) {
+    min-height: 40px;
+  }
+
+  .directory-detail :deep(.directory-member-tools .complex-search) {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .directory-card :deep(.el-pagination) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 6px;
+  }
+}

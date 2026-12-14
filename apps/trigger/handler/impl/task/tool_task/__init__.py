@@ -1,0 +1,35 @@
+# coding=utf-8
+"""
+    @project: kline
+    @Author：kline
+    @file： __init__.py.py
+    @date：2026/3/27 18:45
+    @desc:
+"""
+from .base_tool_task import ToolTask as BaseToolTask
+from .workflow_tool_task import ToolTask as WorkflowToolTask
+
+from common.utils.logger import kline_logger
+from trigger.handler.base_task import BaseTriggerTask
+from trigger.utils import get_task_source
+
+TOOL_TASKS = [BaseToolTask(), WorkflowToolTask()]
+
+
+def execute(tool, trigger_task, **kwargs):
+    for TOOL_TASK in TOOL_TASKS:
+        if TOOL_TASK.support(tool, trigger_task, **kwargs):
+            TOOL_TASK.execute(tool, trigger_task, **kwargs)
+
+
+class ToolTask(BaseTriggerTask):
+    def support(self, trigger_task, **kwargs):
+        return trigger_task.get('source_type') == 'TOOL'
+
+    def execute(self, trigger_task, **kwargs):
+        tool_id = trigger_task.get('source_id')
+        tool = get_task_source(trigger_task)
+        if not tool or not tool.is_active:
+            kline_logger.info(f"Tool with id {tool_id} not found or inactive.")
+            return
+        execute(tool, trigger_task, **kwargs)

@@ -1,0 +1,37 @@
+# kline 本地向量/分词模型镜像：全部从零构建，不依赖任何外部预构建镜像。
+# 产出目录结构（由 install_model.py 与 install_model_bert_base_cased.py 生成）：
+#   /opt/kline-app/model/base/hub                             gpt2 系列 tokenizer 缓存
+#   /opt/kline-app/model/embedding/shibing624_text2vec-base-chinese
+#   /opt/kline-app/model/tokenizer                            base/hub 副本 + tiktoken 词表
+FROM python:3.11-slim-bookworm AS vector-model
+
+# 默认使用镜像站下载模型；在国内网络可直接构建，海外环境可用
+# --build-arg HF_ENDPOINT=https://huggingface.co 覆盖。
+ARG HF_ENDPOINT=https://hf-mirror.com
+ENV HF_ENDPOINT=${HF_ENDPOINT}
+
+COPY installer/install_model.py installer/install_model_bert_base_cased.py /tmp/
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip3 install --upgrade pip setuptools && \
+    pip install transformers
+RUN --mount=type=cache,id=kline-hf-embedding,target=/var/cache/kline-hf \
+    cd /tmp && \
+    KLINE_MODEL_DOWNLOAD_CACHE=/var/cache/kline-hf python3 install_model.py && \
+    python3 install_model_bert_base_cased.py && \
+    cp -r model/base/hub model/tokenizer
+
+FROM alpine AS tmp-stage2
+COPY --from=vector-model /tmp/model /opt/kline-app/model
+# tiktoken looks up SHA-1(URL); verify the content with SHA-256 before caching it.
+RUN apk add --update --no-cache curl && \
+    mkdir -p openai-tiktoken-cl100k-base && \
+    curl -Lf  https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken > openai-tiktoken-cl100k-base/cl100k_base.tiktoken && \
+    echo '223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7  openai-tiktoken-cl100k-base/cl100k_base.tiktoken' | sha256sum -c - && \
+    cp openai-tiktoken-cl100k-base/cl100k_base.tiktoken openai-tiktoken-cl100k-base/9b5ad71b2ce5302211f9c61530b329a4922fc6a4 && \
+    mv -f openai-tiktoken-cl100k-base /opt/kline-app/model/tokenizer/
+
+
+FROM scratch
+LABEL org.opencontainers.image.title="Kline vector model bundle"
+COPY --from=tmp-stage2 /opt/kline-app/model /opt/kline-app/model

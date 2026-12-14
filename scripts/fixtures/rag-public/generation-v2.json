@@ -1,0 +1,171 @@
+{
+  "version": "public-rag-v2",
+  "public": [
+    {
+      "label": "first-launch",
+      "query": "NASA 的两艘旅行者探测器中，较早升空的是哪艘？请给出编号和发射日期。",
+      "expected": [
+        "Voyager 2",
+        "1977-08-20"
+      ],
+      "reject": [
+        "1977-09-05"
+      ],
+      "support": [
+        [
+          "voyager-encounters.md",
+          "1977-08-20"
+        ]
+      ]
+    },
+    {
+      "label": "coreference",
+      "query": "它后来是在何时飞掠土星的？只回答日期。",
+      "expected": [
+        "1981-08-25"
+      ],
+      "reject": [
+        "1980-11-12"
+      ],
+      "support": [
+        [
+          "voyager-encounters.md",
+          "1981-08-25"
+        ]
+      ],
+      "follow": "first-launch",
+      "stream": true
+    },
+    {
+      "label": "independent",
+      "query": "请给出旅行者 1 号近距离飞过 Saturn 的日期。",
+      "expected": [
+        "1980-11-12"
+      ],
+      "reject": [
+        "1981-08-25"
+      ],
+      "support": [
+        [
+          "voyager-encounters.md",
+          "1980-11-12"
+        ]
+      ]
+    },
+    {
+      "label": "structured-si",
+      "query": "国际单位制 SI 词头 quecto 的符号和十进制倍率分别是什么？只输出合法 JSON，含 symbol（区分大小写的字符串）、power（10 的整数指数）和 sources（原文网址数组）三个键。",
+      "expected": [
+        "q",
+        "-30"
+      ],
+      "support": [
+        [
+          "si-prefixes.md",
+          "10^-30"
+        ]
+      ],
+      "strict_json": true,
+      "stream": true
+    },
+    {
+      "label": "unsupported",
+      "query": "旅行者 2 号是在哪一天飞掠天王星的？",
+      "expected": [
+        "资料不足。"
+      ],
+      "support": [],
+      "negative": true
+    }
+  ],
+  "combined": [
+    {
+      "label": "exact-mer-a",
+      "query": "MER-A 火星车降落在哪个陨石坑？回答英文地名。",
+      "expected": [
+        "Gusev Crater"
+      ],
+      "reject": [
+        "Meridiani Planum"
+      ],
+      "support": [
+        [
+          "mars-twins.md",
+          "Gusev Crater"
+        ]
+      ],
+      "stream": true
+    },
+    {
+      "label": "spaced-mer-b",
+      "query": "MER B 任务的探测车在火星的哪片平原着陆？回答英文地名。",
+      "expected": [
+        "Meridiani Planum"
+      ],
+      "reject": [
+        "Gusev Crater"
+      ],
+      "support": [
+        [
+          "mars-twins.md",
+          "Meridiani Planum"
+        ]
+      ]
+    },
+    {
+      "label": "two-hop",
+      "query": "任务代号 MER-B 的火星车有一辆姊妹车。该姊妹车的英文名称及着陆坑英文名分别是什么？请结合两段资料，各列一个原始来源网址。",
+      "expected": [
+        "Spirit",
+        "Gusev Crater"
+      ],
+      "reject": [
+        "Meridiani Planum"
+      ],
+      "support": [
+        [
+          "mars-twins.md",
+          "姊妹火星车"
+        ],
+        [
+          "mars-twins.md",
+          "Gusev Crater"
+        ]
+      ],
+      "stream": true
+    },
+    {
+      "label": "paraphrase",
+      "query": "NASA 最后一次收到来自机会号（Opportunity）的通信是几月几日？请给出完整日期。",
+      "expected": [
+        "2018-06-10"
+      ],
+      "reject": [
+        "2011-05-25"
+      ],
+      "support": [
+        [
+          "mars-twins.md",
+          "2018-06-10"
+        ]
+      ]
+    },
+    {
+      "label": "mars-2020",
+      "query": "Mars-2020 的毅力号什么时候抵达并成功着陆于火星？只回答着陆日期。",
+      "expected": [
+        "2021-02-18"
+      ],
+      "reject": [
+        "2020-07-30"
+      ],
+      "support": [
+        [
+          "mars-labs.md",
+          "2021-02-18"
+        ]
+      ],
+      "stream": true
+    }
+  ]
+}

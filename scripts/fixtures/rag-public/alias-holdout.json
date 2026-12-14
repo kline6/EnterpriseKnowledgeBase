@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "holdout",
+    "query": "吴哥窟哪一年列入了世界遗产？",
+    "file": "alias-holdout.md",
+    "expected": [
+      "1992",
+      "668"
+    ]
+  },
+  {
+    "kind": "holdout",
+    "query": "婆罗浮屠寺庙群是哪一年成为世界遗产的？",
+    "file": "alias-holdout.md",
+    "expected": [
+      "1991",
+      "592"
+    ]
+  },
+  {
+    "kind": "holdout",
+    "query": "高效视频编码在资料所列版本的批准日期是什么？",
+    "file": "alias-holdout.md",
+    "expected": [
+      "2015-04-29",
+      "23008-2:2015"
+    ]
+  },
+  {
+    "kind": "holdout",
+    "query": "通用视频编码第一版何时获批？",
+    "file": "alias-holdout.md",
+    "expected": [
+      "2020-08-29",
+      "23090-3:2020"
+    ]
+  },
+  {
+    "kind": "holdout",
+    "query": "HEVC 在这里记载的版本几号获批？",
+    "file": "alias-holdout.md",
+    "expected": [
+      "2015-04-29",
+      "23008-2:2015"
+    ]
+  },
+  {
+    "kind": "holdout",
+    "query": "VVC 标准的首版批准日期是哪一天？",
+    "file": "alias-holdout.md",
+    "expected": [
+      "2020-08-29",
+      "23090-3:2020"
+    ]
+  },
+  {
+    "kind": "negative",
+    "query": "H.265.1 的批准日期是什么？",
+    "file": "",
+    "expected": []
+  },
+  {
+    "kind": "negative",
+    "query": "H.2660 的批准日期是什么？",
+    "file": "",
+    "expected": []
+  },
+  {
+    "kind": "negative",
+    "query": "H.267 的批准日期是什么？",
+    "file": "",
+    "expected": []
+  },
+  {
+    "kind": "negative",
+    "query": "吴哥窟如今的门票价格是多少？",
+    "file": "",
+    "expected": []
+  }
+]

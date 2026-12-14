@@ -1,0 +1,814 @@
+{
+  "scope": "Dedicated disposable linux/amd64 loopback QA, non-billing, public facts only. Strict score; remaining misses preserved.",
+  "ocr": {
+    "engine": "tesseract-ocr 5.5.0-1+b1; poppler-utils 25.03.0-5+deb13u4",
+    "font_sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a",
+    "baseline": {
+      "mode": "Windows parser, OCR explicitly disabled, same 10 files",
+      "passed": 2,
+      "files": 10,
+      "found": 3,
+      "expected": 39,
+      "bitmap_occurrences": 0
+    },
+    "default_http": {
+      "files": 10,
+      "passed": 8,
+      "found": 34,
+      "expected": 39,
+      "bitmap_occurrences": 31,
+      "rows": [
+        {
+          "file": "english.pdf",
+          "sha256": "4f90e7a99fc0bcbf24e4006be7f432493394a7afdb5aec30f1de622cbfacb1bb",
+          "ok": true,
+          "recovered": 4,
+          "expected": 4,
+          "missing": [],
+          "ordered": true,
+          "pages": [
+            1
+          ],
+          "skipped": [],
+          "warnings": [
+            "ocr_applied"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 108,
+          "review": [],
+          "language": "eng+chi_sim",
+          "titles_match": true
+        },
+        {
+          "file": "simplified.pdf",
+          "sha256": "07aed850d0884adf8b1f7884e5559ccccad6d05d194662b1f1299c8e1d07a70c",
+          "ok": true,
+          "recovered": 4,
+          "expected": 4,
+          "missing": [],
+          "ordered": true,
+          "pages": [
+            1
+          ],
+          "skipped": [],
+          "warnings": [
+            "ocr_applied"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 70,
+          "review": [],
+          "language": "eng+chi_sim",
+          "titles_match": true
+        },
+        {
+          "file": "traditional.pdf",
+          "sha256": "bc4ceeedab749e6d14afda0f601937c210c4bb84e32d4881a4060862f8aaf594",
+          "ok": false,
+          "recovered": 3,
+          "expected": 4,
+          "missing": [
+            "卡西尼號"
+          ],
+          "ordered": true,
+          "pages": [
+            1
+          ],
+          "skipped": [],
+          "warnings": [
+            "ocr_applied"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 67,
+          "review": [],
+          "language": "eng+chi_sim",
+          "titles_match": true
+        },
+        {
+          "file": "interleaved.pdf",
+          "sha256": "174570b29fd7f9c98abc9f250b90afb4bbbcb0c10ccf8b54eb2c684bff44640e",
+          "ok": true,
+          "recovered": 9,
+          "expected": 9,
+          "missing": [],
+          "ordered": true,
+          "pages": [
+            1,
+            3
+          ],
+          "skipped": [],
+          "warnings": [
+            "ocr_applied"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 206,
+          "review": [],
+          "language": "eng+chi_sim",
+          "titles_match": true
+        },
+        {
+          "file": "partial.pdf",
+          "sha256": "25eea7a9a537ee72c2352e4e6304abf990185fc3ca5a1baaf2b16014f543a6d3",
+          "ok": true,
+          "recovered": 4,
+          "expected": 4,
+          "missing": [],
+          "ordered": true,
+          "pages": [
+            1
+          ],
+          "skipped": [
+            2
+          ],
+          "warnings": [
+            "ocr_applied",
+            "ocr_failed",
+            "ocr_partial"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 108,
+          "review": [],
+          "language": "eng+chi_sim",
+          "titles_match": true
+        },
+        {
+          "file": "blank.pdf",
+          "sha256": "ab552e9feadac44e740e6beac1d177c7c283933ef50a40d437c5e8f8ca9af6cf",
+          "ok": true,
+          "recovered": 0,
+          "expected": 0,
+          "missing": [],
+          "ordered": true,
+          "pages": [],
+          "skipped": [
+            1
+          ],
+          "warnings": [
+            "ocr_failed",
+            "ocr_required"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 0,
+          "review": [],
+          "language": "eng+chi_sim",
+          "titles_match": true
+        },
+        {
+          "file": "native-control.pdf",
+          "sha256": "bec3238b20a6dcc5726d3c3b0cfdd50d19beade10eebe669eeba52e46b653cea",
+          "ok": true,
+          "recovered": 1,
+          "expected": 1,
+          "missing": [],
+          "ordered": true,
+          "pages": [],
+          "skipped": [],
+          "warnings": [],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 28,
+          "review": [],
+          "language": null,
+          "titles_match": true
+        },
+        {
+          "file": "page-rotation.pdf",
+          "sha256": "07a38130c920ad0610d29ebb71cbd58f1bc79e1f339389a14bdae4c3ae414bf1",
+          "ok": true,
+          "recovered": 4,
+          "expected": 4,
+          "missing": [],
+          "ordered": true,
+          "pages": [
+            1
+          ],
+          "skipped": [],
+          "warnings": [
+            "ocr_applied"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 108,
+          "review": [],
+          "language": "eng+chi_sim",
+          "titles_match": true
+        },
+        {
+          "file": "sideways.pdf",
+          "sha256": "a778c9907a08952b4ecd4cd396204f8e94e84e4d45427a4938dbb916a8975a3c",
+          "ok": true,
+          "recovered": 4,
+          "expected": 4,
+          "missing": [],
+          "ordered": true,
+          "pages": [
+            1
+          ],
+          "skipped": [],
+          "warnings": [
+            "ocr_applied"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 108,
+          "review": [],
+          "language": "eng+chi_sim",
+          "titles_match": true
+        },
+        {
+          "file": "folio.pdf",
+          "sha256": "ad8dbd858f8fb0f980c6478d9bdc84c12228aa87adc495bec1e779d2acf68ec6",
+          "ok": false,
+          "recovered": 1,
+          "expected": 5,
+          "missing": [
+            "伽利略号",
+            "木星",
+            "1989年10月18日",
+            "1995年12月7日"
+          ],
+          "ordered": true,
+          "pages": [],
+          "skipped": [],
+          "warnings": [
+            "ocr_mixed_review"
+          ],
+          "native_intact": true,
+          "blank_safe": true,
+          "chars": 26,
+          "review": [
+            1
+          ],
+          "language": "",
+          "titles_match": true
+        }
+      ]
+    },
+    "optional_single_fixture": {
+      "scope": "Engine only, same traditional.pdf, isolated, not HTTP",
+      "language": "eng+chi_sim+chi_tra",
+      "psm": 1,
+      "recovered": 3,
+      "expected": 4,
+      "expected_name": "卡西尼號",
+      "actual_name_whitespace_removed": "卡西尼号"
+    }
+  },
+  "rag": {
+    "frozen_sha256": "a585e5785669093ce79e3dccfe5e9be21f380f2a40b596be7f180de749ed1ed8",
+    "parameters": {
+      "threshold": 0.1,
+      "top": 3,
+      "application": "SIMPLE blend, anchored, no generator",
+      "budget": 3000
+    },
+    "persisted": {
+      "docs": 4,
+      "sections": 12,
+      "download_bytes_match": true,
+      "index_wait_s": 4.12
+    },
+    "index": {
+      "dims": [
+        768
+      ],
+      "vectors": 12,
+      "hnsw": true,
+      "chunks": [
+        [
+          114
+        ],
+        [
+          114
+        ],
+        [
+          115
+        ],
+        [
+          113
+        ],
+        [
+          112
+        ],
+        [
+          113
+        ],
+        [
+          112
+        ],
+        [
+          111
+        ],
+        [
+          112
+        ],
+        [
+          111
+        ],
+        [
+          111
+        ],
+        [
+          113
+        ]
+      ]
+    },
+    "comparison": {
+      "unchanged_vectors": true,
+      "generator": false,
+      "hit_calls": 44,
+      "unsorted": 0,
+      "before": {
+        "embedding_both": 5,
+        "embedding_support": 12,
+        "blend_both": 6,
+        "blend_support": 13,
+        "retained_both": 5,
+        "mapped_both": 5,
+        "turns": 11,
+        "terminal": 5,
+        "embedding_known": 2,
+        "blend_known": 2,
+        "partial_refused": 2,
+        "embedding_negative_hits": 6,
+        "blend_negative_hits": 6,
+        "negative_refused": 2
+      },
+      "after": {
+        "embedding_both": 6,
+        "embedding_support": 13,
+        "blend_both": 7,
+        "blend_support": 14,
+        "retained_both": 6,
+        "mapped_both": 6,
+        "turns": 11,
+        "terminal": 5,
+        "embedding_known": 2,
+        "blend_known": 2,
+        "partial_refused": 2,
+        "embedding_negative_hits": 6,
+        "blend_negative_hits": 6,
+        "negative_refused": 2
+      }
+    },
+    "rows": [
+      {
+        "on": false,
+        "id": "A1",
+        "ranks": {
+          "embedding": [
+            3,
+            2
+          ],
+          "blend": [
+            2,
+            1
+          ]
+        },
+        "retained": [
+          "E0",
+          "S0"
+        ],
+        "positions": [
+          2,
+          1
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": false,
+        "id": "A2",
+        "ranks": {
+          "embedding": [
+            2,
+            3
+          ],
+          "blend": [
+            1,
+            2
+          ]
+        },
+        "retained": [
+          "H1",
+          "H2"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": false,
+        "id": "A3",
+        "ranks": {
+          "embedding": [
+            1,
+            3
+          ],
+          "blend": [
+            1,
+            3
+          ]
+        },
+        "retained": [
+          "M0",
+          "E2"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": false,
+        "id": "A4",
+        "ranks": {
+          "embedding": [
+            1,
+            2
+          ],
+          "blend": [
+            1,
+            2
+          ]
+        },
+        "retained": [
+          "E0",
+          "E1"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": false,
+        "id": "A5",
+        "ranks": {
+          "embedding": [
+            2,
+            3
+          ],
+          "blend": [
+            1,
+            2
+          ]
+        },
+        "retained": [
+          "M2",
+          "H2"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": false,
+        "id": "A6",
+        "ranks": {
+          "embedding": [
+            2,
+            null
+          ],
+          "blend": [
+            2,
+            null
+          ]
+        },
+        "retained": [],
+        "positions": [],
+        "matched": 0,
+        "refused": true,
+        "pass": false
+      },
+      {
+        "on": false,
+        "id": "A7",
+        "ranks": {
+          "embedding": [
+            null,
+            2
+          ],
+          "blend": [
+            3,
+            2
+          ]
+        },
+        "retained": [],
+        "positions": [],
+        "matched": null,
+        "refused": true,
+        "pass": false
+      },
+      {
+        "on": false,
+        "id": "P1",
+        "ranks": {
+          "embedding": [
+            2
+          ],
+          "blend": [
+            1
+          ]
+        },
+        "retained": [],
+        "positions": [],
+        "matched": 1,
+        "refused": true,
+        "pass": true
+      },
+      {
+        "on": false,
+        "id": "P2",
+        "ranks": {
+          "embedding": [
+            1
+          ],
+          "blend": [
+            1
+          ]
+        },
+        "retained": [],
+        "positions": [],
+        "matched": 1,
+        "refused": true,
+        "pass": true
+      },
+      {
+        "on": false,
+        "id": "N1",
+        "ranks": {
+          "embedding": [],
+          "blend": []
+        },
+        "retained": [],
+        "positions": [],
+        "matched": null,
+        "refused": true,
+        "pass": true
+      },
+      {
+        "on": false,
+        "id": "N2",
+        "ranks": {
+          "embedding": [],
+          "blend": []
+        },
+        "retained": [],
+        "positions": [],
+        "matched": 0,
+        "refused": true,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "A1",
+        "ranks": {
+          "embedding": [
+            3,
+            2
+          ],
+          "blend": [
+            2,
+            1
+          ]
+        },
+        "retained": [
+          "E0",
+          "S0"
+        ],
+        "positions": [
+          2,
+          1
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "A2",
+        "ranks": {
+          "embedding": [
+            2,
+            3
+          ],
+          "blend": [
+            1,
+            2
+          ]
+        },
+        "retained": [
+          "H1",
+          "H2"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "A3",
+        "ranks": {
+          "embedding": [
+            1,
+            3
+          ],
+          "blend": [
+            1,
+            3
+          ]
+        },
+        "retained": [
+          "M0",
+          "E2"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "A4",
+        "ranks": {
+          "embedding": [
+            1,
+            2
+          ],
+          "blend": [
+            1,
+            2
+          ]
+        },
+        "retained": [
+          "E0",
+          "E1"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "A5",
+        "ranks": {
+          "embedding": [
+            2,
+            3
+          ],
+          "blend": [
+            1,
+            2
+          ]
+        },
+        "retained": [
+          "M2",
+          "H2"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "A6",
+        "ranks": {
+          "embedding": [
+            2,
+            3
+          ],
+          "blend": [
+            2,
+            3
+          ]
+        },
+        "retained": [
+          "H0",
+          "S1"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "matched": 2,
+        "refused": false,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "A7",
+        "ranks": {
+          "embedding": [
+            null,
+            2
+          ],
+          "blend": [
+            3,
+            2
+          ]
+        },
+        "retained": [],
+        "positions": [],
+        "matched": null,
+        "refused": true,
+        "pass": false
+      },
+      {
+        "on": true,
+        "id": "P1",
+        "ranks": {
+          "embedding": [
+            2
+          ],
+          "blend": [
+            1
+          ]
+        },
+        "retained": [],
+        "positions": [],
+        "matched": 1,
+        "refused": true,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "P2",
+        "ranks": {
+          "embedding": [
+            1
+          ],
+          "blend": [
+            1
+          ]
+        },
+        "retained": [],
+        "positions": [],
+        "matched": 1,
+        "refused": true,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "N1",
+        "ranks": {
+          "embedding": [],
+          "blend": []
+        },
+        "retained": [],
+        "positions": [],
+        "matched": null,
+        "refused": true,
+        "pass": true
+      },
+      {
+        "on": true,
+        "id": "N2",
+        "ranks": {
+          "embedding": [],
+          "blend": []
+        },
+        "retained": [],
+        "positions": [],
+        "matched": 0,
+        "refused": true,
+        "pass": true
+      }
+    ]
+  }
+}

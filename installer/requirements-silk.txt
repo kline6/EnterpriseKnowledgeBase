@@ -1,0 +1,8 @@
+# Kline SILK runtime subset only. CPython 3.11 Windows x64, glibc Linux x86_64 / aarch64.
+# Hash order: win_amd64, manylinux2014_x86_64, manylinux2014_aarch64.
+pilk-nogil==0.4.3 \
+    --hash=sha256:b4add1c7d9a2da3f263919a1dd9229994458e6a2734dc800e8695c32aae92fd7 \
+    --hash=sha256:e074e1d942618d74e883dce18a58464ab0cb15a506d947dbbc2c0e75acd124ba \
+    --hash=sha256:d4c0c0958f5d307b72f55c613c183596167037ae915ce149da7ae611c4996dd0
+typing-extensions==4.16.0 \
+    --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8

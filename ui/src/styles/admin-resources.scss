@@ -1,0 +1,194 @@
+// Both admin and chat load index.scss. Keep all changes behind the admin root.
+$resource-pages: '.kline-admin:not(.custom-theme) :is(.application-manage, .knowledge-manage, .tool-manage, .model-manage)';
+// Element Plus reparents dialogs/menus to body. Never target unmarked portals.
+$resource-portals: 'body:has(#{$resource-pages}) :is(.el-dialog.kline-resource-dialog, .el-dropdown-menu.create-dropdown), body:has(.kline-admin:not(.custom-theme) .home-scroll .home) .el-dialog.kline-resource-dialog';
+
+@mixin admin-tokens {
+  --kline-admin-accent: #e51b13;
+  --kline-admin-primary: #ba1711;
+  --kline-admin-ink: #191715;
+  --kline-admin-muted: #5f5c59;
+  --kline-admin-line: #e5e4e2;
+  --kline-admin-surface: #fff;
+  --kline-admin-subtle: #f8f8f7;
+}
+
+@mixin default-primary {
+  --el-color-primary: var(--kline-admin-primary);
+  --el-color-primary-rgb: 186, 23, 17;
+  --el-color-primary-dark-2: #95130e;
+  --el-color-primary-light-3: #cb211a;
+  --el-color-primary-light-5: #dc8a85;
+  --el-color-primary-light-7: #efc1be;
+  --el-color-primary-light-8: #f8dedc;
+  --el-color-primary-light-9: #fdf1f0;
+}
+
+.kline-admin {
+  @include admin-tokens;
+
+  &:not(.custom-theme) {
+    @include default-primary;
+  }
+
+  &.custom-theme {
+    --kline-admin-accent: var(--el-color-primary);
+    --kline-admin-primary: var(--el-color-primary);
+  }
+}
+
+#{$resource-portals} {
+  @include admin-tokens;
+  @include default-primary;
+}
+
+#{$resource-pages},
+#{$resource-portals} {
+  --kline-brand: var(--kline-admin-primary);
+  --kline-brand-soft: var(--kline-admin-subtle);
+  --kline-brand-ring: rgb(186 23 17 / 14%);
+  --kline-surface-0: var(--kline-admin-surface);
+  --kline-surface-1: var(--kline-admin-subtle);
+  --kline-surface-2: #f2f1ef;
+  --kline-border: var(--kline-admin-line);
+  --kline-border-strong: #cbc9c6;
+  --kline-text: var(--kline-admin-ink);
+  --kline-text-2: var(--kline-admin-muted);
+  --kline-text-3: #6f6c68;
+  --kline-radius-xs: 3px;
+  --kline-radius-sm: 4px;
+  --kline-radius-md: 6px;
+  --kline-radius-lg: 8px;
+  --kline-radius-xl: 10px;
+  --kline-shadow-sm: 0 1px 3px rgb(25 23 21 / 7%);
+  --kline-shadow-lg: 0 18px 60px rgb(25 23 21 / 16%);
+  --app-layout-bg-color: var(--kline-admin-surface);
+  --app-text-color-secondary: var(--kline-admin-muted);
+  --app-input-color-placeholder: var(--kline-text-3);
+  --app-border-radius-small: var(--kline-radius-sm);
+  --app-border-radius-base: var(--kline-radius-md);
+  --el-text-color-primary: var(--kline-admin-ink);
+  --el-text-color-primary-rgb: 25, 23, 21;
+  --el-text-color-regular: #403e3c;
+  --el-text-color-secondary: var(--kline-admin-muted);
+  --el-text-color-placeholder: var(--kline-text-3);
+  --el-border-color: var(--kline-border-strong);
+  --el-border-color-light: var(--kline-admin-line);
+  --el-border-color-lighter: #efeeec;
+  --el-border-radius-base: var(--kline-radius-md);
+  --el-border-radius-small: var(--kline-radius-sm);
+  --el-fill-color-light: var(--kline-admin-subtle);
+  --el-fill-color-lighter: #fbfbfa;
+  --tag-default-bg: #f2f1ef;
+  --tag-default-color: var(--kline-admin-ink);
+  color: var(--kline-admin-ink);
+  background-color: var(--kline-admin-surface);
+
+  .el-button--primary:not(.is-link):not(.is-text):not(.is-plain):not(.is-disabled):not(.danger) {
+    color: #fff;
+    background: var(--kline-admin-accent);
+    border-color: var(--kline-admin-accent);
+    box-shadow: none;
+    filter: none;
+
+    &:hover {
+      background: var(--kline-admin-primary);
+      border-color: var(--kline-admin-primary);
+    }
+
+    &:active {
+      background: var(--el-color-primary-dark-2);
+      border-color: var(--el-color-primary-dark-2);
+    }
+  }
+
+  .el-switch.is-checked .el-switch__core {
+    background: var(--el-switch-on-color, var(--el-color-primary));
+  }
+
+  .el-progress-bar__inner {
+    background-image: none;
+  }
+
+  .el-progress:not(.is-success, .is-warning, .is-exception) .el-progress-bar__inner {
+    background-color: var(--el-color-primary);
+  }
+
+  .el-avatar:is(.avatar-blue, .avatar-purple) {
+    background-color: var(--kline-admin-ink);
+  }
+
+  // app.scss removes every outline. Restore keyboard cues for actionable controls.
+  :is(button, a, [tabindex], [role='button'], .el-dropdown-menu__item):focus-visible {
+    outline: 2px solid var(--kline-admin-primary) !important;
+    outline-offset: 2px;
+  }
+
+  .complex-search:focus-within {
+    border-color: var(--kline-admin-primary);
+    box-shadow: 0 0 0 3px var(--kline-brand-ring);
+  }
+
+  .el-card {
+    --el-card-border-radius: var(--kline-radius-lg);
+    box-shadow: none !important;
+
+    &:is(.cursor:hover, :focus-within, .is-hover-shadow:hover) {
+      border-color: #a7a39f !important;
+      box-shadow: var(--kline-shadow-sm) !important;
+    }
+
+    &.border-active,
+    &.border-active:hover {
+      border-color: var(--kline-admin-accent) !important;
+      box-shadow: inset 0 0 0 1px var(--kline-admin-accent) !important;
+    }
+  }
+
+  .card-box .card-header .title .ellipsis-1 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--kline-admin-ink);
+  }
+}
+
+#{$resource-pages} {
+  > .layout-container__left {
+    border-right-color: var(--kline-admin-line);
+
+    &::after {
+      content: none;
+    }
+
+    .el-tree-node.is-current > .el-tree-node__content,
+    .shared-button.active,
+    .all-mode-active,
+    .common-list li.active {
+      color: var(--kline-admin-primary);
+      background: var(--kline-admin-subtle);
+      box-shadow: inset 2px 0 var(--kline-admin-accent);
+    }
+  }
+
+  > .layout-container__right {
+    min-width: 0;
+  }
+
+  .content-container__header {
+    :is(h2, h4) {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--kline-admin-ink);
+    }
+
+    > .flex-between {
+      gap: 12px;
+      flex-wrap: wrap;
+
+      > .flex {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "query": "旅行者 2 号的发射日期是哪一天？",
+    "file": "voyager-encounters.md",
+    "expected": [
+      "1977-08-20"
+    ],
+    "kind": "exact"
+  },
+  {
+    "query": "请问 Voyager-2 是哪天飞过土星的？",
+    "file": "voyager-encounters.md",
+    "expected": [
+      "1981-08-25"
+    ],
+    "kind": "variant"
+  },
+  {
+    "query": "How far from the Sun was Voyager 1 at the termination shock, in AU?",
+    "file": "voyager-interstellar.md",
+    "expected": [
+      "94 AU"
+    ],
+    "kind": "exact"
+  },
+  {
+    "query": "旅行者二号是哪一天进入星际空间的？",
+    "file": "voyager-interstellar.md",
+    "expected": [
+      "2018-11-05"
+    ],
+    "kind": "cjk"
+  },
+  {
+    "query": "国际单位制 SI 的词头在 1991 年和 2022 年扩增后分别有多少个？",
+    "file": "si-prefixes.md",
+    "expected": [
+      "20 个",
+      "24 个"
+    ],
+    "kind": "cjk"
+  },
+  {
+    "query": "SI 词头 quecto 的大小写敏感符号和十进制倍率各是什么？",
+    "file": "si-prefixes.md",
+    "expected": [
+      "q",
+      "10^-30"
+    ],
+    "kind": "variant"
+  },
+  {
+    "query": "美国黄石国家公园在哪一年正式成立？",
+    "file": "",
+    "expected": [],
+    "kind": "negative"
+  }
+]
