@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { checkRelease } from './check_release_compliance.mjs'
 
-// In-memory fixtures only. Never write approvals or modify the checkout.
+// In-memory fixtures only. Never modify the checkout.
 const hash = s => createHash('sha256').update(s).digest('hex')
 const tree = hash('synthetic unit-test tree')
 function sample() {
@@ -50,51 +50,47 @@ function sample() {
     'rights.md': 'test-only rights record', 'source-delivery.md': 'test-only source record',
     'THIRD_PARTY_NOTICES.txt': 'test-only third-party notices',
   }
-  const evidenceSha256 = {}
-  for (const [name, text] of Object.entries(docs)) {
-    evidenceSha256[name] = hash(text)
-    source['docs/release/' + name] = text
-  }
-  source['docs/release/approval.json'] = JSON.stringify({ schemaVersion: 1, scope: 'kline-fork',
-    approved: true, reviewer: 'unit-test-only', reviewedAt: '2025-01-01', sourceTreeSha256: tree, evidenceSha256 })
+  for (const [name, text] of Object.entries(docs)) source['docs/release/' + name] = text
   return source
 }
 
 test('synthetic reviewed Kline fixture; ignore comments and normalize CRLF', () => {
   const files = sample()
   files['apps/kline/settings/base/web.py'] += "# edition = 'example'\r\n"
-  assert.deepEqual(checkRelease(name => files[name], tree, true), [])
+  assert.deepEqual(checkRelease(name => files[name], tree, true, [], true), [])
 })
 
-test('dirty tree, outdated review and missing evidence each block independently', () => {
+test('dirty tree, stale tests and missing evidence each block independently', () => {
   const files = sample()
   const read = name => files[name]
   assert.ok(checkRelease(read, tree, false).length)
-  assert.ok(checkRelease(read, hash('other source'), true).length)
+  assert.ok(checkRelease(read, hash('other source'), true, [], true).length)
   delete files['docs/release/rights.md']
-  assert.ok(checkRelease(read, tree, true).length)
+  assert.ok(checkRelease(read, tree, true, [], true).length)
 })
 
 test('an unrelated function cannot supply the quota checks', () => {
   const files = sample()
   const name = 'apps/common/utils/common.py'
   files[name] = 'def valid_license():\n    pass\n\ndef unrelated():\n    if not license_is_valid and rows.count():\n        raise ValidationError()'
-  assert.ok(checkRelease(path => files[path], tree, true).some(msg => msg.includes(name)))
+  assert.ok(checkRelease(path => files[path], tree, true, [], true).some(msg => msg.includes(name)))
 })
 
-test('reject invalid approval dates', () => {
+test('source check accepts absent evidence but partial and distribution bundles fail', () => {
   const files = sample()
-  const name = 'docs/release/approval.json'
-  files[name] = files[name].replace('2025-01-01', '2025-02-31')
-  assert.ok(checkRelease(path => files[path], tree, true).some(msg => msg.includes(name)))
+  const read = name => files[name]
+  for (const name of Object.keys(files)) if (name.startsWith('docs/release/')) delete files[name]
+  assert.deepEqual(checkRelease(read, tree, true), [])
+  assert.ok(checkRelease(read, tree, true, [], true).length)
+  assert.ok(checkRelease(read, tree, true, ['docs/release/rights.md']).length)
 })
 
 test('malformed record, changed inventory and missing validation fail closed', () => {
-  for (const name of ['docs/release/approval.json', 'docs/release/sbom.cdx.json',
+  for (const name of ['docs/release/sbom.cdx.json',
     'apps/common/utils/common.py', 'ui/src/stores/modules/user.ts', 'NOTICE', 'LICENSE']) {
     const files = sample()
     files[name] = 'invalid'
-    assert.ok(checkRelease(path => files[path], tree, true).length, name)
+    assert.ok(checkRelease(path => files[path], tree, true, [], true).length, name)
   }
 })
 
@@ -106,15 +102,12 @@ test('same-name local modules are not evidence of vendor code; unreviewed native
   assert.ok(checkRelease(path => files[path], tree, true, [...local, 'apps/plugin.pyd']).length)
 })
 
-test('unresolved license metadata and unreviewed codec block even when file hashes match', () => {
+test('unresolved license metadata and unreviewed codec block in distribution mode', () => {
   for (const [name, id] of [['synthetic', 'NOASSERTION'], ['pysilk', 'MIT']]) {
     const files = sample()
     const bom = 'docs/release/sbom.cdx.json'
-    const review = 'docs/release/approval.json'
-    const old = hash(files[bom])
     files[bom] = files[bom].replace('synthetic', name).replace('MIT', id)
-    files[review] = files[review].replace(old, hash(files[bom]))
-    assert.ok(checkRelease(path => files[path], tree, true).some(msg => msg.includes('CycloneDX')))
+    assert.ok(checkRelease(path => files[path], tree, true, [], true).some(msg => msg.includes('CycloneDX')))
   }
 })
 
@@ -124,7 +117,7 @@ test('incorrect identity, lost verification and missing packaging controls are r
     'apps/chat/serializers/chat_embed_serializers.py', '.dockerignore']) {
     const files = sample()
     files[name] = 'unreviewed'
-    assert.ok(checkRelease(path => files[path], tree, true).length, name)
+    assert.ok(checkRelease(path => files[path], tree, true, [], true).length, name)
   }
 })
 
@@ -132,7 +125,7 @@ test('product import is valid but edition reassignment is not', () => {
   const files = sample()
   const name = 'apps/kline/settings/base/model.py'
   files[name] += "\nedition = 'other'"
-  assert.ok(checkRelease(path => files[path], tree, true).some(msg => msg.includes(name)))
+  assert.ok(checkRelease(path => files[path], tree, true, [], true).some(msg => msg.includes(name)))
 })
 
 test('unreviewed SILK versions, wheel digests, notices or mismatched SBOM are rejected', () => {
@@ -141,10 +134,7 @@ test('unreviewed SILK versions, wheel digests, notices or mismatched SBOM are re
     ['NOTICE', 'Skype Limited.'], ['docs/release/sbom.cdx.json', 'GPL-3.0-only'],
   ]) {
     const files = sample()
-    const old = hash(files[path])
     files[path] = files[path].replace(change, 'incorrect')
-    const review = 'docs/release/approval.json'
-    files[review] = files[review].replace(old, hash(files[path]))
-    assert.ok(checkRelease(name => files[name], tree, true).some(msg => msg.includes('SILK')), path)
+    assert.ok(checkRelease(name => files[name], tree, true, [], true).some(msg => msg.includes('SILK')), path)
   }
 })

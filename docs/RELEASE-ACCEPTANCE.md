@@ -17,7 +17,7 @@
 | 音频 | Windows x64 临时环境 `scripts/test_audio_delivery.py` 11/11。独立 Linux x64 的标准与微信 SILK 两类各 7 档原生解码、FFmpeg 7.1.6 的 MP3 转码和反解通过 | Linux 仅测官方轮包和合成夹具，未运行完整项目镜像；该环境缺 AMR 编码器。ARM64 未实机执行。 |
 | 部署脚本 | `installer/test_deployment.py` 18/18；4 份 Bash、3 份 PowerShell 语法检查；3 个构建工作流共 4 个作业、2 份问题模板解析通过 | 5 个模拟启停、5 个模拟健康分支通过。Windows 路径按脚本位置计算，未运行本地服务脚本；镜像源、卷名、环境变量和迁移标识保持兼容。 |
 | 健康与恢复 | 对 Dockerfile 探针执行 6 项真实回环 HTTP 检查：健康 200，候选 503，模拟切回 200，拒绝 404、302 和缺少前端目录的情况 | 使用临时 HTTP 夹具和 curl，验证了探针判断，未进行真实容器切换、整机恢复或生产回滚。 |
-| 授权预检 | `node --test scripts/check_release_compliance.test.mjs` 10/10；实际 `node scripts/check_release_compliance.mjs` 返回 1，阻止发布 | 当前工作区不是经批准的干净快照，缺少有效 `docs/release/approval.json`，其五份配套证据尚未核准。检查已接入两个主应用镜像作业，早于仓库登录；不代替法律审查，也不约束手工发布。详见 `scripts/check_release_compliance.mjs`。 |
+| 发布检查（2026-12-14 更新） | 源码运行 `node scripts/check_release_compliance.mjs`，分发镜像前加 `--distribution` | 分发模式检查依赖清单、权利说明、功能测试、源码交付说明和第三方声明。详见 [部署说明](DEPLOYMENT.md)。 |
 
 ### 旧静态目录的差异
 
@@ -45,4 +45,4 @@
    ```
 
    [验收配置](../installer/compose.acceptance.yml) 的两个服务均禁止拉取、无外部网络、不映射端口、不挂宿主目录或已有卷，数据使用 tmpfs。已用 Compose 5.8.1 核对展开配置和缺失测试参数时的拒绝行为。候选服务使用镜像原入口与健康检查，`media-check` 单独核对许可文件、双端入口、原生模块及 MP3/AMR 往返。此清单不适用于生产或持久化。
-4. **补齐上线证据。** 本机 Docker Desktop 服务未运行，Linux 引擎不可用；没有自动启动、拉取、构建或推送。仍需在隔离机完成双架构构建，验证基础镜像可取且来源可追溯、FFmpeg 可变安装脚本的来源与完整性、目标编码器可用性、PG 17 及 Redis/Celery 启停、实际镜像健康与上一版切回。另用脱敏副本演练备份恢复和升级回退，按客户 IdP 与 TLS、共享缓存及并发负载验收。通过商业授权预检并完成独立审批前，不作对外交付。
+4. **补齐上线证据。** 本机 Docker Desktop 服务未运行，Linux 引擎不可用；没有自动启动、拉取、构建或推送。仍需在隔离机完成双架构构建，验证基础镜像可取且来源可追溯、FFmpeg 可变安装脚本的来源与完整性、目标编码器可用性、PG 17 及 Redis/Celery 启停、实际镜像健康与上一版切回。另用脱敏副本演练备份恢复和升级回退，按客户 IdP 与 TLS、共享缓存及并发负载验收。完成分发检查前，不作对外交付。

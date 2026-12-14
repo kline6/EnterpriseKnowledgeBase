@@ -47,7 +47,7 @@ export const defaultPlatformSetting = {
   showForum: true,
   forumUrl: t('layout.forumUrl'),
   showProject: true,
-  projectUrl: 'https://github.com/kline-dev/kline',
+  projectUrl: 'https://github.com/kline6/EnterpriseKnowledgeBase',
 }
 
 export function hexToRgba(hex?: string, alpha?: number) {

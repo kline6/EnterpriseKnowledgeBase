@@ -27,5 +27,5 @@ export default {
     daysValid: '天有效',
   },
   userManualUrl: 'https://kline.local/docs',
-  forumUrl: 'https://github.com/kline-dev/kline/discussions',
+  forumUrl: 'https://github.com/kline6/EnterpriseKnowledgeBase/issues',
 }
